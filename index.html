@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albania 2026 — Ирина & София</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇦🇱</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#faf9f7;--fg:#111;--muted:#888;--accent:#0066ff;
+            --warm:#f5ebe0;--glass:rgba(255,255,255,0.72);
+            --card:#fff;--border:rgba(0,0,0,0.06);
+            --r:20px;
+        }
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+        body{font-family:'Space Grotesk',system-ui,sans-serif;color:var(--fg);background:var(--bg);overflow-x:hidden;line-height:1.6}
+        .serif{font-family:'Instrument Serif',Georgia,serif}
+        .hand{font-family:'Caveat',cursive}
+
+        /* REVEAL */
+        [data-r]{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+        [data-r].v{opacity:1;transform:none}
+        [data-r="s"]{transform:scale(.92)}
+        [data-r="s"].v{transform:scale(1)}
+
+        /* NAV */
+        nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:16px 24px;transition:all .4s}
+        nav.s{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border)}
+        nav .n{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+        nav .logo{font-weight:700;font-size:.95rem;letter-spacing:-.02em}
+        nav ul{display:flex;gap:24px;list-style:none}
+        nav a{text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;transition:color .2s}
+        nav a:hover{color:var(--fg)}
+        @media(max-width:768px){nav ul{display:none}}
+
+        /* HERO — full-bleed Albania photo */
+        .hero{height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+        .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+        .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.05) 100%)}
+        .hero-c{position:relative;z-index:2;padding:0 48px 72px;max-width:1200px;width:100%;margin:0 auto;color:#fff}
+        .hero-c .tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);padding:8px 18px;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+        .hero h1{font-family:'Instrument Serif',serif;font-size:clamp(3rem,8vw,7rem);line-height:1;font-weight:400;margin-bottom:16px;letter-spacing:-.03em}
+        .hero h1 em{font-style:italic;color:#fbbf24}
+        .hero p.sub{font-size:clamp(1rem,2vw,1.25rem);opacity:.8;max-width:600px;font-weight:300}
+        .hero .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+        .hero .pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:500;backdrop-filter:blur(10px);transition:all .3s}
+        .hero .pill:hover{background:rgba(255,255,255,.25)}
+        .scroll-i{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.5)}
+        .scroll-i span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase}
+        .scroll-i .bar{width:1px;height:32px;background:rgba(255,255,255,.4);animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.3;transform:scaleY(.5)}}
+
+        /* SECTION BASE */
+        section{padding:120px 24px}
+        .wrap{max-width:1000px;margin:0 auto}
+        .label{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+        .title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+        .desc{color:var(--muted);font-size:1.05rem;max-width:550px;margin-bottom:56px}
+
+        /* PHOTO STRIP */
+        .strip{padding:0 24px;overflow:hidden}
+        .strip-inner{display:flex;gap:12px;animation:scroll-x 30s linear infinite;width:max-content}
+        .strip-inner img{height:320px;border-radius:16px;object-fit:cover;flex-shrink:0}
+        @keyframes scroll-x{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+        /* BENTO GALLERY */
+        .gallery{background:var(--fg);color:#fff;padding:120px 24px}
+        .gallery .label{color:#fbbf24}
+        .gallery .title{color:#fff}
+        .gallery .desc{color:rgba(255,255,255,.5)}
+        .bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:180px;gap:8px;max-width:1100px;margin:0 auto}
+        .bento .b{border-radius:16px;overflow:hidden;position:relative;cursor:pointer}
+        .bento .b img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+        .bento .b:hover img{transform:scale(1.05)}
+        .bento .b .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 60%);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+        .bento .b:hover .ov{opacity:1}
+        .bento .ov .loc{color:#fbbf24;font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+        .bento .ov .cap{color:#fff;font-size:.9rem;font-weight:500}
+        .b1{grid-column:1/7;grid-row:1/3}
+        .b2{grid-column:7/13;grid-row:1/3}
+        .b3{grid-column:1/5;grid-row:3/5}
+        .b4{grid-column:5/9;grid-row:3/5}
+        .b5{grid-column:9/13;grid-row:3/5}
+        @media(max-width:768px){
+            .bento{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+            .b1,.b2,.b3,.b4,.b5{grid-column:auto;grid-row:auto}
+            .b1{grid-column:1/-1;grid-row:span 2}
+            .bento .b .ov{opacity:1}
+        }
+
+        /* STATS */
+        .stats{background:var(--fg);color:#fff;padding:60px 24px;border-top:1px solid rgba(255,255,255,.08)}
+        .stats .inner{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;max-width:900px;margin:0 auto}
+        .stat{text-align:center}
+        .stat .num{font-family:'Instrument Serif',serif;font-size:3rem;line-height:1}
+        .stat .lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-top:4px}
+
+        /* FULL-BLEED PHOTO */
+        .fb{position:relative;height:65vh;min-height:400px;overflow:hidden}
+        .fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        .fb .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:48px 24px;text-align:center;color:#fff}
+        .fb .ov h2{font-family:'Caveat',cursive;font-size:clamp(2rem,5vw,3.5rem);margin-bottom:4px}
+        .fb .ov p{font-size:.85rem;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+
+        /* LOGISTICS CARDS */
+        .logistics{background:var(--bg)}
+        .logi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+        .logi-card{background:var(--card);border-radius:var(--r);padding:36px;border:1px solid var(--border);transition:all .3s}
+        .logi-card:hover{box-shadow:0 12px 48px rgba(0,0,0,.06);transform:translateY(-4px)}
+        .logi-card .ico{font-size:2.5rem;margin-bottom:16px}
+        .logi-card h3{font-family:'Instrument Serif',serif;font-size:1.4rem;margin-bottom:14px}
+        .logi-card p{color:var(--muted);font-size:.9rem;margin-bottom:6px}
+        .logi-card .price{display:inline-block;background:var(--fg);color:#fbbf24;font-weight:700;padding:8px 18px;border-radius:12px;margin-top:14px;font-size:.95rem}
+        .warn{background:#fef2f2;border-left:3px solid #ef4444;padding:12px 16px;border-radius:0 12px 12px 0;margin-top:14px;font-size:.85rem;color:#991b1b;font-weight:500}
+
+        /* DAY CARDS */
+        .itinerary{background:var(--bg)}
+        .day{background:var(--card);border-radius:var(--r);margin-bottom:24px;overflow:hidden;border:1px solid var(--border)}
+        .day-h{padding:28px 32px;display:flex;align-items:center;gap:20px;cursor:pointer;transition:background .2s}
+        .day-h:hover{background:rgba(0,0,0,.01)}
+        .day-n{width:48px;height:48px;border-radius:14px;background:var(--fg);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0}
+        .day-n.hot{background:#ef4444}
+        .day-n.end{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+        .day-h h3{font-family:'Instrument Serif',serif;font-size:1.3rem;line-height:1.25}
+        .day-h .date{font-size:.78rem;color:var(--muted);margin-top:2px}
+        .day-b{padding:0 32px 32px}
+        .joke{font-family:'Caveat',cursive;font-size:1.2rem;color:var(--accent);padding:14px 18px;background:rgba(0,102,255,.05);border-radius:14px;margin-bottom:20px;line-height:1.3}
+        .tl{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--border)}
+        .tl:last-child{border-bottom:none}
+        .tl-t{color:var(--accent);font-weight:700;font-size:.82rem;min-width:50px;flex-shrink:0;padding-top:2px;font-variant-numeric:tabular-nums}
+        .tl-c{flex:1}
+        .tl-c .h{font-weight:600;font-size:.95rem;margin-bottom:2px}
+        .tl-c .h .s{color:#fbbf24}
+        .tl-c p{color:var(--muted);font-size:.88rem}
+
+        /* HOTELS */
+        .hotels{background:#fff}
+        .h-group{font-family:'Instrument Serif',serif;font-size:1.4rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+        .h-group .badge{font-family:'Space Grotesk',sans-serif;font-size:.6rem;font-weight:700;background:var(--fg);color:#fbbf24;padding:4px 10px;border-radius:50px;letter-spacing:.08em}
+        .h-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:48px}
+        .h-card{background:var(--bg);border-radius:var(--r);padding:24px;position:relative;border:2px solid transparent;transition:all .3s}
+        .h-card:hover{border-color:var(--fg)}
+        .h-card.pick{border-color:var(--fg)}
+        .h-card.pick::after{content:'★ TOP';position:absolute;top:-1px;right:16px;background:var(--fg);color:#fbbf24;padding:4px 10px 5px;border-radius:0 0 8px 8px;font-size:.6rem;font-weight:800;letter-spacing:.1em}
+        .h-card h4{font-family:'Instrument Serif',serif;font-size:1.1rem;margin-bottom:4px}
+        .h-card .rat{color:#fbbf24;font-weight:700;font-size:.82rem}
+        .h-card .hd{color:var(--muted);font-size:.85rem;margin:8px 0 12px}
+        .h-card .hp{font-size:1.5rem;font-weight:800}
+        .h-card .hp span{font-size:.75rem;font-weight:400;color:var(--muted)}
+
+        /* BUDGET */
+        .budget{background:var(--bg)}
+        .bt-wrap{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);margin-bottom:24px}
+        table{width:100%;border-collapse:collapse}
+        th,td{padding:14px 20px;text-align:left}
+        th{background:var(--fg);color:#fff;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+        td{border-bottom:1px solid var(--border);font-size:.92rem}
+        td:last-child{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+        tr:hover td{background:rgba(0,0,0,.01)}
+        .total td{background:#fef3c7!important;font-weight:800;font-size:1.1rem;border:none}
+        .bv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+        .bv-c{padding:28px;border-radius:var(--r);text-align:center;transition:transform .3s}
+        .bv-c:hover{transform:translateY(-3px)}
+        .bv-c.eco{background:#ecfdf5;border:2px solid #a7f3d0}
+        .bv-c.std{background:#fef3c7;border:2px solid #fbbf24}
+        .bv-c.lux{background:#eff6ff;border:2px solid #93c5fd}
+        .bv-c h4{font-family:'Instrument Serif',serif;font-size:1.05rem;margin-bottom:6px}
+        .bv-c .am{font-size:2.5rem;font-weight:800;font-family:'Instrument Serif',serif}
+        .bv-c p{font-size:.8rem;color:var(--muted);margin-top:6px}
+        .hc{background:var(--card);border-radius:var(--r);padding:24px;margin-top:24px;border:1px solid var(--border)}
+        .hc h4{color:#ef4444;font-size:.95rem;margin-bottom:12px}
+        .hc li{list-style:none;padding:5px 0;color:var(--muted);font-size:.88rem}
+
+        /* GEMS */
+        .gems{background:var(--fg);color:#fff;padding:120px 24px}
+        .gems .label{color:#fbbf24}
+        .gems .title{color:#fff}
+        .gems .desc{color:rgba(255,255,255,.5)}
+        .gems-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+        .gem{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:28px;transition:all .4s}
+        .gem:hover{background:rgba(255,255,255,.08);transform:translateY(-4px)}
+        .gem .st{color:#fbbf24;font-size:1.2rem;margin-bottom:10px}
+        .gem h4{font-family:'Instrument Serif',serif;font-size:1.15rem;margin-bottom:8px}
+        .gem p{opacity:.6;font-size:.88rem;line-height:1.7}
+
+        /* FOOD */
+        .food{background:#fff}
+        .f-reg{margin-bottom:40px}
+        .f-reg h3{font-family:'Instrument Serif',serif;font-size:1.3rem;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+        .f-reg h3::after{content:'';flex:1;height:1px;background:var(--border)}
+        .fl{list-style:none}
+        .fl li{padding:12px 16px;border-radius:12px;display:flex;gap:16px;align-items:baseline;transition:background .2s}
+        .fl li:hover{background:var(--bg)}
+        .fl .nm{font-weight:600;min-width:200px;flex-shrink:0}
+        .fl .ds{color:var(--muted);font-size:.88rem}
+        @media(max-width:768px){.fl li{flex-direction:column;gap:2px}.fl .nm{min-width:auto}}
+
+        /* CHECKLIST */
+        .checklist{background:var(--bg)}
+        .cl-g{margin-bottom:32px}
+        .cl-g h3{font-family:'Instrument Serif',serif;font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+        .urg{display:inline-block;padding:3px 10px;border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.08em}
+        .urg.hot{background:#fecaca;color:#991b1b}
+        .urg.wk{background:#fef3c7;color:#92400e}
+        .urg.lt{background:#d1fae5;color:#065f46}
+        .ci{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-radius:14px;margin-bottom:6px;cursor:pointer;border:1px solid transparent;transition:all .2s;user-select:none;font-size:.9rem}
+        .ci:hover{border-color:var(--accent);background:rgba(0,102,255,.02)}
+        .ci input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+        .ci.ck label{text-decoration:line-through;color:var(--muted)}
+
+        /* QUOTE */
+        .quote{background:var(--fg);padding:100px 24px;text-align:center;color:#fff;position:relative;overflow:hidden}
+        .quote::before{content:'"';position:absolute;top:-60px;left:50%;transform:translateX(-50%);font-family:'Instrument Serif',serif;font-size:25rem;opacity:.03}
+        .quote blockquote{font-family:'Instrument Serif',serif;font-size:clamp(1.5rem,3.5vw,2.4rem);font-style:italic;max-width:700px;margin:0 auto;line-height:1.35;position:relative}
+        .quote .auth{margin-top:20px;font-family:'Caveat',cursive;font-size:1.2rem;color:#fbbf24;font-style:normal}
+
+        /* FOOTER */
+        footer{background:var(--fg);color:rgba(255,255,255,.5);text-align:center;padding:80px 24px}
+        footer .fl{font-size:4rem;margin-bottom:20px;display:block}
+        footer h2{font-family:'Instrument Serif',serif;color:#fff;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:12px}
+        footer h2 em{font-style:italic;color:#fbbf24}
+        footer p{max-width:500px;margin:0 auto 6px;font-size:.85rem}
+        footer .love{font-family:'Caveat',cursive;color:#fbbf24;font-size:1.3rem;margin-top:20px}
+        footer .end{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);font-size:.7rem;opacity:.3}
+    </style>
+</head>
+<body>
+
+<nav id="nav"><div class="n"><div class="logo">🇦🇱 Albania 2026</div><ul><li><a href="#gallery">Фото</a></li><li><a href="#itinerary">Маршрут</a></li><li><a href="#hotels">Отели</a></li><li><a href="#budget">Бюджет</a></li><li><a href="#gems">Секреты</a></li><li><a href="#checklist">Чек-лист</a></li></ul></div></nav>
+
+<!-- HERO — Albania island sunset -->
+<section class="hero">
+    <img src="images/albania-island.png" alt="Albanian Riviera sunset">
+    <div class="hero-c">
+        <div class="tag">🇦🇱 Albanian Riviera · 24 Jun — 1 Jul 2026</div>
+        <h1>Ирина &amp; София<br>покоряют <em>Албанию</em></h1>
+        <p class="sub">Две блондинки (ну почти), один Toyota Aygo и 8 дней чистого кайфа на берегу Ионического моря</p>
+        <div class="pills">
+            <span class="pill">✈️ Praha</span>
+            <span class="pill">🏔️ Llogara</span>
+            <span class="pill">🏖️ Himarë</span>
+            <span class="pill">🌅 Sarandë</span>
+            <span class="pill">🏝 Ksamil</span>
+            <span class="pill">🇬🇷 Korfu</span>
+        </div>
+    </div>
+    <div class="scroll-i"><span>scroll</span><div class="bar"></div></div>
+</section>
+
+<!-- AUTO-SCROLLING PHOTO STRIP -->
+<div class="strip" style="background:var(--fg);padding:24px 0;overflow:hidden">
+    <div class="strip-inner">
+        <img src="images/albania-bay.png" alt=""><img src="images/paris-eiffel.png" alt=""><img src="images/albania-beach-club.png" alt=""><img src="images/barcelona-night.png" alt=""><img src="images/albania-sunset.png" alt=""><img src="images/paris-garden.png" alt=""><img src="images/albania-food.png" alt=""><img src="images/metro-fun.png" alt=""><img src="images/prague-street.png" alt=""><img src="images/albania-island.png" alt="">
+        <img src="images/albania-bay.png" alt=""><img src="images/paris-eiffel.png" alt=""><img src="images/albania-beach-club.png" alt=""><img src="images/barcelona-night.png" alt=""><img src="images/albania-sunset.png" alt=""><img src="images/paris-garden.png" alt=""><img src="images/albania-food.png" alt=""><img src="images/metro-fun.png" alt=""><img src="images/prague-street.png" alt=""><img src="images/albania-island.png" alt="">
+    </div>
+</div>
+
+<!-- BENTO GALLERY -->
+<section class="gallery" id="gallery">
+    <div class="wrap" style="text-align:center">
+        <div class="label" data-r>Наши приключения</div>
+        <h2 class="title" data-r>Мы уже покорили полмира.<br>Албания — следующая.</h2>
+        <p class="desc" style="margin-left:auto;margin-right:auto" data-r>Если мы пережили парижское метро — нам любой серпантин нипочём</p>
+    </div>
+    <div class="bento" data-r="s">
+        <div class="b b1"><img src="images/paris-garden.png" alt=""><div class="ov"><div class="loc">Париж</div><div class="cap">Tuileries Garden — наш вайб ✨</div></div></div>
+        <div class="b b2"><img src="images/paris-eiffel.png" alt=""><div class="ov"><div class="loc">Париж</div><div class="cap">Воздушные поцелуи от Эйфелевой ✨</div></div></div>
+        <div class="b b3"><img src="images/prague-street.png" alt=""><div class="ov"><div class="loc">Прага</div><div class="cap">Домашняя база. Отсюда всё начинается 🏠</div></div></div>
+        <div class="b b4"><img src="images/barcelona-night.png" alt=""><div class="ov"><div class="loc">Барселона</div><div class="cap">Barcelona by night! 🌊</div></div></div>
+        <div class="b b5"><img src="images/metro-fun.png" alt=""><div class="ov"><div class="loc">Метро Парижа</div><div class="cap">Если пережили это — справимся с чем угодно 😜</div></div></div>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="inner">
+        <div class="stat"><div class="num" data-c="8">0</div><div class="lbl">Дней</div></div>
+        <div class="stat"><div class="num" data-c="7">0</div><div class="lbl">Ночей</div></div>
+        <div class="stat"><div class="num" data-c="3">0</div><div class="lbl">Страны</div></div>
+        <div class="stat"><div class="num" data-c="600">0</div><div class="lbl">Км дороги</div></div>
+        <div class="stat"><div class="num" data-c="790">0</div><div class="lbl">€ / чел</div></div>
+        <div class="stat"><div class="num">∞</div><div class="lbl">Воспоминаний</div></div>
+    </div>
+</div>
+
+<!-- FULL-BLEED: Sunset -->
+<div class="fb"><img src="images/albania-sunset.png" alt="" style="object-position:center 70%"><div class="ov"><h2 class="hand">Закаты, ради которых стоит жить 🌅</h2><p>Himarë · Albanian Riviera</p></div></div>
+
+<!-- LOGISTICS -->
+<section class="logistics" id="logistics">
+    <div class="wrap">
+        <div class="label" data-r>Как добраться</div>
+        <h2 class="title" data-r>Логистика</h2>
+        <p class="desc" data-r>Всё посчитано. Осталось нажать «Купить».</p>
+        <div class="logi-grid">
+            <div class="logi-card" data-r><div class="ico">✈️</div><h3>Ryanair — прямой!</h3><p><strong>Туда:</strong> ср 24.06 · PRG 11:00 → TIA 12:55</p><p><strong>Обратно:</strong> ср 01.07 · TIA 13:20 → PRG 15:20</p><p><em>~2 часа в воздухе. Бесконечность в предвкушении.</em></p><div class="price">✈️ ~€110 / чел RT</div><div class="warn">⚠️ Осталось 4 места! Бронировать сегодня.</div></div>
+            <div class="logi-card" data-r><div class="ico">🚗</div><h3>Toyota Aygo</h3><p><strong>Pick-up:</strong> ср 24.06, 12:00 TIA</p><p><strong>Drop-off:</strong> ср 01.07, 12:00 TIA</p><p>Full Coverage + Roadside + Free Cancel ✅</p><p><em>Маленькая, дерзкая. Идеально для серпантинов, где GPS плачет.</em></p><div class="price">🚗 €95 / чел (7 дн)</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- FULL-BLEED: Beach club -->
+<div class="fb"><img src="images/albania-beach-club.png" alt="" style="object-position:center center"><div class="ov"><h2 class="hand">Aperol Spritz за €4. Это реально. 🍹</h2><p>Ksamil Beach Club</p></div></div>
+
+<!-- ITINERARY -->
+<section class="itinerary" id="itinerary">
+    <div class="wrap">
+        <div class="label" data-r style="text-align:center">8 дней</div>
+        <h2 class="title" data-r style="text-align:center">Маршрут по дням</h2>
+        <p class="desc" data-r style="text-align:center;margin-left:auto;margin-right:auto">Каждый день — отдельное приключение</p>
+
+        <div class="day" data-r><div class="day-h"><div class="day-n">1</div><div><h3>🛫 Прилёт + Серпантин → Himarë</h3><div class="date">Среда, 24 июня</div></div></div><div class="day-b"><div class="joke">«GPS: поверните направо. Справа — обрыв 300м. Доверяй, но проверяй.»</div><div class="tl"><div class="tl-t">11:00</div><div class="tl-c"><div class="h">Вылет из Праги — FR 8311</div><p>Последний чешский кофе. Прощай, холодная Европа!</p></div></div><div class="tl"><div class="tl-t">12:55</div><div class="tl-c"><div class="h">Приземление в Тиране! 🇦🇱</div><p>Туда, где Aperol стоит €3, а виды бесценны.</p></div></div><div class="tl"><div class="tl-t">14:00</div><div class="tl-c"><div class="h">Дорога TIA → Vlorë (2.5ч)</div><p>Оливковые рощи, первый албанский стиль вождения.</p></div></div><div class="tl"><div class="tl-t">17:00</div><div class="tl-c"><div class="h"><span class="s">★</span> Серпантин Llogara Pass (1027м)</div><p>Panorama Llogara — дух захватывает в обоих смыслах.</p></div></div><div class="tl"><div class="tl-t">17:45</div><div class="tl-c"><div class="h">Dhërmi → Palasë Beach</div><p>Первое купание! Смываем стресс от серпантина.</p></div></div><div class="tl"><div class="tl-t">20:30</div><div class="tl-c"><div class="h">🍽 Cafe Kanda — морепродукты у воды</div><p>€20-25 на двоих. Первый тост за Албанию!</p></div></div><div class="warn">⚠️ Серпантин SH8 — ТОЛЬКО при свете! Темнеет в 20:30.</div></div></div>
+
+        <div class="day" data-r><div class="day-h"><div class="day-n">2</div><div><h3>🌅 Slow Day — ничегонеделание</h3><div class="date">Четверг, 25 июня</div></div></div><div class="day-b"><div class="joke">«Планы: абсолютно ничего. И мы справимся на отлично.»</div><div class="tl"><div class="tl-t">09:30</div><div class="tl-c"><div class="h"><span class="s">★</span> Завтрак у Eleni</div><p>Деревенская тётушка, 10/10. Сыр, мёд, оливки. Не завтрак — объятие.</p></div></div><div class="tl"><div class="tl-t">11:00</div><div class="tl-c"><div class="h">Llamani Beach</div><p>Дикий, мало людей. Вода цвета «вау, это реально?!»</p></div></div><div class="tl"><div class="tl-t">17:30</div><div class="tl-c"><div class="h">Old Himarë — 200 ступеней</div><p>Виды стоят каждой. Каждой из двухсот.</p></div></div><div class="tl"><div class="tl-t">21:00</div><div class="tl-c"><div class="h">🍽 Cafe Kanda — паста с лангустинами</div><p>Вино, закат, €30-35. Прошёл только день 2, а уже не хотим домой.</p></div></div></div></div>
+
+        <div class="day" data-r><div class="day-h"><div class="day-n hot">3</div><div><h3>🌟 ВАУ-ДЕНЬ: Gjipe + Porto Palermo + Old Qeparo</h3><div class="date">Пятница, 26 июня — ГЛАВНЫЙ ДЕНЬ</div></div></div><div class="day-b"><div class="joke">«Gjipe — 40 мин вниз. Обратно — 40 мин ненависти к ступенькам и любви к виду.»</div><div class="tl"><div class="tl-t">07:00</div><div class="tl-c"><div class="h"><span class="s">★★★</span> Хайк к Gjipe Beach</div><p>Каньон, 40 мин вниз. Будь первой до 11:00 — потом яхты с туристами и магия пропадает.</p></div></div><div class="tl"><div class="tl-t">14:00</div><div class="tl-c"><div class="h"><span class="s">★★</span> Porto Palermo Castle (€2)</div><p>Замок на полуострове + снорклинг. Пираты Карибского моря, но вода теплее.</p></div></div><div class="tl"><div class="tl-t">17:00</div><div class="tl-c"><div class="h"><span class="s">★★★</span> Old Qeparo — XVIII век</div><p>Ноль туристов. Каменные дома, 300 лет, тишина. Секрет, не из гайдов.</p></div></div><div class="tl"><div class="tl-t">19:30</div><div class="tl-c"><div class="h">🌅 Закат → вид на Корфу</div><p>Один из лучших закатов в жизни. Все блогеры согласны.</p></div></div><div class="tl"><div class="tl-t">21:00</div><div class="tl-c"><div class="h">🍽 Bujtina e Bardhë — ужин у хозяйки</div><p>Каменный дом, €15-20. Не ресторан — приглашение в семью.</p></div></div></div></div>
+
+        <div class="day" data-r><div class="day-h"><div class="day-n">4</div><div><h3>⛵ Private Boat Tour</h3><div class="date">Суббота, 27 июня</div></div></div><div class="day-b"><div class="joke">«Капитан наливает раки, мы прыгаем в воду. Это не план — это образ жизни.»</div><div class="tl"><div class="tl-t">10:00</div><div class="tl-c"><div class="h"><span class="s">★★★</span> Boat tour 4 часа</div><p>€80-100 private. Скрытые гроты, Aquarium Bay, Filikuri, прыжки в бирюзу!</p></div></div><div class="tl"><div class="tl-t">15:00</div><div class="tl-c"><div class="h">Обед на пляже Himarë</div><p>Ноги в песке, мидии в тарелке, Aperol за €4.</p></div></div><div class="tl"><div class="tl-t">19:30</div><div class="tl-c"><div class="h"><span class="s">★</span> UMI Sushi Rooftop</div><p>Суши в Албании. На крыше. С закатом. Мы тоже не верили.</p></div></div></div></div>
+
+        <div class="day" data-r><div class="day-h"><div class="day-n">5</div><div><h3>🚗 Himarë → Sarandë</h3><div class="date">Воскресенье, 28 июня</div></div></div><div class="day-b"><div class="joke">«Дорога 2 часа. Мы превратим это в целый день.»</div><div class="tl"><div class="tl-t">11:00</div><div class="tl-c"><div class="h"><span class="s">★</span> Borsh Beach — 7 км!</div><p>Самый длинный пляж Ривьеры. Северный край пустой.</p></div></div><div class="tl"><div class="tl-t">13:00</div><div class="tl-c"><div class="h"><span class="s">★</span> Krorëza Beach</div><p>GPS барахлит. «Rruga për Krorëzë?» Нашла — заслужила.</p></div></div><div class="tl"><div class="tl-t">19:00</div><div class="tl-c"><div class="h"><span class="s">★★</span> Lëkurësi Castle на закат</div><p>Замок на горе, вид на залив и Корфу. Приехать за 2ч — КРИТИЧНО!</p></div></div><div class="tl"><div class="tl-t">21:00</div><div class="tl-c"><div class="h">🍽 Lost Seaside — топ-1 Саранды</div><p>€30-40 на двоих.</p></div></div></div></div>
+
+        <div class="day" data-r><div class="day-h"><div class="day-n hot">6</div><div><h3>🏝 Ksamil + Бутринт + Blue Eye</h3><div class="date">Понедельник, 29 июня — ДЕНЬ МАКСИМУМА</div></div></div><div class="day-b"><div class="joke">«Blue Eye — дайверы не нашли дна на 50м. Мы не будем проверять.»</div><div class="tl"><div class="tl-t">09:00</div><div class="tl-c"><div class="h"><span class="s">★★</span> Pulëbardha Beach</div><p>INSIDER: иди за лежаками — там бесплатная зона с кристальной водой!</p></div></div><div class="tl"><div class="tl-t">13:30</div><div class="tl-c"><div class="h">🍽 Greg Restaurant — топ Ksamil</div><p>€40-50. Морепродукты, которые утром плавали.</p></div></div><div class="tl"><div class="tl-t">15:00</div><div class="tl-c"><div class="h"><span class="s">★★</span> Бутринт — ЮНЕСКО (€10)</div><p>Идти в 15:00 когда автобусы уехали. Римский театр в лесах.</p></div></div><div class="tl"><div class="tl-t">17:30</div><div class="tl-c"><div class="h"><span class="s">★★</span> Blue Eye — Syri i Kaltër (€3)</div><p>Невероятный синий. Вода 10°C. Красота стоит холода.</p></div></div></div></div>
+
+        <div class="day" data-r><div class="day-h"><div class="day-n">7</div><div><h3>🇬🇷 Корфу Day Trip</h3><div class="date">Вторник, 30 июня</div></div></div><div class="day-b"><div class="joke">«30 мин на пароме — и ты в Греции. "Рукой подать" — это буквально.»</div><div class="tl"><div class="tl-t">09:00</div><div class="tl-c"><div class="h">🚢 Паром → Corfu (€25 RT)</div><p>Утренний бриз, кофе на палубе.</p></div></div><div class="tl"><div class="tl-t">10:00</div><div class="tl-c"><div class="h"><span class="s">★★</span> Старый город Корфу (UNESCO)</div><p>Итальянская архитектура, греческая еда, албанское настроение.</p></div></div><div class="tl"><div class="tl-t">20:30</div><div class="tl-c"><div class="h">🍽 Прощальный ужин</div><p>Все тосты. Все фото. Все слёзы (от лука, конечно).</p></div></div></div></div>
+
+        <div class="day" data-r><div class="day-h"><div class="day-n end">8</div><div><h3>✈️ Домой через лучший рассвет</h3><div class="date">Среда, 1 июля</div></div></div><div class="day-b"><div class="joke">«Подъём в 5:30. Больно. Но рассвет на Llogara — лучшее обезболивающее.»</div><div class="tl"><div class="tl-t">06:00</div><div class="tl-c"><div class="h">Выезд из Sarandë</div><p>По прохладе, пустая дорога, утренний свет на скалах.</p></div></div><div class="tl"><div class="tl-t">07:30</div><div class="tl-c"><div class="h"><span class="s">★★</span> Восход на Llogara Pass</div><p>Те же виды, золотой свет. Круг замкнулся.</p></div></div><div class="tl"><div class="tl-t">13:20</div><div class="tl-c"><div class="h">✈️ FR 8312 → PRG 15:20</div><p>До свидания, Албания. Это «до скорого».</p></div></div></div></div>
+    </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote"><blockquote data-r>Жизнь слишком коротка для плохих пляжей и скучных маршрутов<div class="auth">— Ирина & София, 2026</div></blockquote></div>
+
+<!-- FULL-BLEED: Food -->
+<div class="fb"><img src="images/albania-food.png" alt="" style="object-position:center center"><div class="ov"><h2 class="hand">Обед с видом на вечность 🍽</h2><p>Albanian Riviera</p></div></div>
+
+<!-- HOTELS -->
+<section class="hotels" id="hotels">
+    <div class="wrap">
+        <div class="label" data-r>Жильё</div>
+        <h2 class="title" data-r>Где спать</h2>
+        <p class="desc" data-r>От «бюджетно и мило» до «тут есть спа?!»</p>
+        <div class="h-group" data-r>📍 Himarë <span class="badge">4 НОЧИ</span></div>
+        <div class="h-grid"><div class="h-card pick" data-r><h4>Sun Rise Hotel</h4><div class="rat">★ 9.0</div><p class="hd">5 мин до пляжа, балконы с морем, завтрак.</p><div class="hp">€45 <span>/ ночь</span></div></div><div class="h-card" data-r><h4>Pearl Beach Apts</h4><div class="rat">★ 9.2</div><p class="hd">С кухней, 2 мин до моря. Для подруг.</p><div class="hp">€55 <span>/ ночь</span></div></div><div class="h-card" data-r><h4>Imperial Boutique</h4><div class="rat">★ 9.4</div><p class="hd">Спа + дизайн. Побаловать себя.</p><div class="hp">€110 <span>/ ночь</span></div></div></div>
+        <div class="h-group" data-r>📍 Sarandë <span class="badge">3 НОЧИ</span></div>
+        <div class="h-grid"><div class="h-card pick" data-r><h4>Hotel Brilant</h4><div class="rat">★ 9.1</div><p class="hd">Бассейн на крыше с видом на Корфу.</p><div class="hp">€60 <span>/ ночь</span></div></div><div class="h-card" data-r><h4>Hotel Adriatik</h4><div class="rat">★ 9.0</div><p class="hd">Балконы с морем, в центре.</p><div class="hp">€55 <span>/ ночь</span></div></div><div class="h-card" data-r><h4>Bougainville Bay</h4><div class="rat">★ 9.3</div><p class="hd">Спа, бассейн. Для финала.</p><div class="hp">€110 <span>/ ночь</span></div></div></div>
+    </div>
+</section>
+
+<!-- BUDGET -->
+<section class="budget" id="budget">
+    <div class="wrap">
+        <div class="label" data-r style="text-align:center">Финансы</div>
+        <h2 class="title" data-r style="text-align:center">Бюджет</h2>
+        <p class="desc" data-r style="text-align:center;margin-left:auto;margin-right:auto">Впечатления — бесценно. Всё остальное — вот:</p>
+        <div class="bt-wrap" data-r><table><thead><tr><th>Статья</th><th style="text-align:right">€ / чел</th></tr></thead><tbody>
+            <tr><td>✈️ Ryanair RT</td><td style="text-align:right">110</td></tr>
+            <tr><td>🚗 Toyota Aygo 7д</td><td style="text-align:right">95</td></tr>
+            <tr><td>⛽ Бензин 600км</td><td style="text-align:right">35</td></tr>
+            <tr><td>🏨 Himarë 4н</td><td style="text-align:right">90</td></tr>
+            <tr><td>🏨 Sarandë 3н</td><td style="text-align:right">90</td></tr>
+            <tr><td>🍝 Еда 8 дней</td><td style="text-align:right">200</td></tr>
+            <tr><td>⛵ Private boat</td><td style="text-align:right">45</td></tr>
+            <tr><td>🎫 Входные</td><td style="text-align:right">25</td></tr>
+            <tr><td>🚢 Корфу</td><td style="text-align:right">25</td></tr>
+            <tr><td>🛋 Лежаки</td><td style="text-align:right">40</td></tr>
+            <tr><td>🎁 Сувениры</td><td style="text-align:right">35</td></tr>
+            <tr class="total"><td>ИТОГО</td><td style="text-align:right">€790</td></tr>
+        </tbody></table></div>
+        <div class="bv"><div class="bv-c eco" data-r><h4>🌿 Эконом</h4><div class="am">€690</div><p>Без Корфу, группа, завтраки дома</p></div><div class="bv-c std" data-r><h4>⭐ Стандарт</h4><div class="am">€790</div><p>Private лодка, все рестораны</p></div><div class="bv-c lux" data-r><h4>💎 Комфорт</h4><div class="am">€890</div><p>Boutique отели, fancy ужины</p></div></div>
+        <div class="hc" data-r><h4>⚠️ Скрытые расходы</h4><ul><li>💶 Депозит €300-500 (возврат 7-14д)</li><li>🏨 Туристический налог €1-2/ночь</li><li>🅿️ Парковка Sarandë €5-10/день</li><li>📱 SIM €10/10GB (НЕ в EU!)</li><li>💁 Чаевые 5-10%</li></ul></div>
+    </div>
+</section>
+
+<!-- GEMS -->
+<section class="gems" id="gems">
+    <div class="wrap">
+        <div class="label" data-r style="text-align:center">Hidden gems</div>
+        <h2 class="title" data-r style="text-align:center">Места не из гайдов</h2>
+        <p class="desc" data-r style="text-align:center;margin-left:auto;margin-right:auto">Теперь пишут. Здесь.</p>
+        <div class="gems-g">
+            <div class="gem" data-r><div class="st">⭐⭐⭐</div><h4>Gjipe Beach</h4><p>Скрытый пляж через каньон. 40 мин. Приди до 11 — потом магия пропадает.</p></div>
+            <div class="gem" data-r><div class="st">⭐⭐⭐</div><h4>Old Qeparo</h4><p>XVIII век. Ноль туристов. Закат → Корфу.</p></div>
+            <div class="gem" data-r><div class="st">⭐⭐</div><h4>Porto Palermo</h4><p>Замок + снорклинг. €2. Пиратская романтика.</p></div>
+            <div class="gem" data-r><div class="st">⭐⭐</div><h4>Llogara Pass</h4><p>1027м. GPS плачет, сердце поёт.</p></div>
+            <div class="gem" data-r><div class="st">⭐⭐</div><h4>Lëkurësi Castle</h4><p>Закатный спот #1. За 2ч — КРИТИЧНО.</p></div>
+            <div class="gem" data-r><div class="st">⭐</div><h4>Krorëza Beach</h4><p>GPS барахлит. Нашла — заслужила.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOD -->
+<section class="food" id="food">
+    <div class="wrap">
+        <div class="label" data-r>Еда</div>
+        <h2 class="title" data-r>Где есть</h2>
+        <p class="desc" data-r>Aperol Spritz €4 везде. Это не шутка.</p>
+        <div class="f-reg" data-r><h3>📍 Himarë</h3><ul class="fl"><li><span class="nm">Eleni's Breakfast</span><span class="ds">Тётушка, 10/10. Сыр, мёд, оливки</span></li><li><span class="nm">Cafe Kanda</span><span class="ds">Топ. Морепродукты у воды</span></li><li><span class="nm">UMI Sushi Rooftop</span><span class="ds">Суши + закат с крыши</span></li><li><span class="nm">Bujtina e Bardhë</span><span class="ds">Old Qeparo. Традиция</span></li><li><span class="nm">Taverna Sofo</span><span class="ds">Рыба у воды</span></li></ul></div>
+        <div class="f-reg" data-r><h3>📍 Sarandë & Ksamil</h3><ul class="fl"><li><span class="nm">Lost Seaside</span><span class="ds">Топ-1 вид + кухня Саранды</span></li><li><span class="nm">Crystal Island Club</span><span class="ds">Пляжный клуб + обед</span></li><li><span class="nm">Guvat</span><span class="ds">Ресторан в скале</span></li><li><span class="nm">Greg Restaurant</span><span class="ds">Топ Ksamil</span></li></ul></div>
+    </div>
+</section>
+
+<!-- FULL-BLEED: Bay -->
+<div class="fb"><img src="images/albania-bay.png" alt=""><div class="ov"><h2 class="hand">Скоро мы будем здесь 💛</h2><p>Albanian Riviera · Июнь 2026</p></div></div>
+
+<!-- CHECKLIST -->
+<section class="checklist" id="checklist">
+    <div class="wrap">
+        <div class="label" data-r style="text-align:center">Подготовка</div>
+        <h2 class="title" data-r style="text-align:center">Чек-лист</h2>
+        <p class="desc" data-r style="text-align:center;margin-left:auto;margin-right:auto">Кликай. План → реальность.</p>
+        <div class="cl-g" data-r><h3>🔥 Сегодня <span class="urg hot">СРОЧНО</span></h3><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Билеты Ryanair PRG→TIA 24.06 / 01.07</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Toyota Aygo ($206.69)</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Sun Rise Hotel, Himarë — 4 ночи</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Hotel Brilant, Sarandë — 3 ночи</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Скинуть план Софии 💛</label></div></div>
+        <div class="cl-g" data-r><h3>📅 Эта неделя <span class="urg wk">СКОРО</span></h3><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Google Maps Albania оффлайн</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Лодочник через хоста отеля</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Бронь Cafe Kanda + Lost Seaside</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Travel insurance ~€15</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Паспорт 3+ мес. после возврата</label></div></div>
+        <div class="cl-g" data-r><h3>📦 За 2 недели <span class="urg lt">ПОТОМ</span></h3><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>eSIM Airalo ~€10/10GB</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>€200-300 наличных</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Power bank зарядить</label></div></div>
+        <div class="cl-g" data-r><h3>🎒 С собой</h3><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>2 купальника + парео</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>SPF 50, очки, шляпа</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Кроссовки + сланцы</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>€150 наличных каждой</label></div><div class="ci" onclick="this.classList.toggle('ck');this.querySelector('input').checked=!this.querySelector('input').checked"><input type="checkbox"><label>Аптечка + Power bank + GoPro</label></div></div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <span class="fl">🇦🇱</span>
+    <h2 data-r>До встречи, <em>Албания</em></h2>
+    <p data-r>7 ночей · 8 дней · 1 Toyota Aygo · 2 подруги · ∞ воспоминаний</p>
+    <p class="love" data-r>«Жизнь слишком коротка для плохих пляжей» 🌅</p>
+    <div class="end">Ирина & София · Albania 2026</div>
+</footer>
+
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(i=>{if(i.isIntersecting)i.target.classList.add('v')})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-r]').forEach(e=>o.observe(e));
+const n=document.getElementById('nav');
+window.addEventListener('scroll',()=>n.classList.toggle('s',scrollY>60));
+const co=new IntersectionObserver(e=>{e.forEach(i=>{if(i.isIntersecting){const t=+i.target.dataset.c;if(!t)return;let c=0;const s=t/50;const ti=setInterval(()=>{c+=s;if(c>=t){c=t;clearInterval(ti)}i.target.textContent=Math.floor(c)},30);co.unobserve(i.target)}})},{threshold:.5});
+document.querySelectorAll('[data-c]').forEach(e=>co.observe(e));
+</script>
+
+</body>
+</html>
